@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "385004686039",
+    "project_id": "martify-98805",
+    "storage_bucket": "martify-98805.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385004686039:android:7cfeae0aaa216e058c7e92",
+        "android_client_info": {
+          "package_name": "com.example.martify"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "385004686039-s8rra57lka89210penk6nvjjiv16j7jk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcL2xTLEdgTgtMVggx0BsNi8OT2L9WC8U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "385004686039-s8rra57lka89210penk6nvjjiv16j7jk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "385004686039-7io8jl29b69hqhnk1k1ppd26b3g35m53.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.martify"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
