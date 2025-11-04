@@ -107,16 +107,16 @@ Center(child: Text('Or')),
                       //     ? null
                       //     :
                           () async {
-                        final user = await ref
-                            .read(authControllerProvider.notifier)
-                            .signInWithGoogle();
-                        if (user != null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                                content: Text('Welcome ${user.displayName}!')),
+                        // final user = await ref
+                        //     .read(authControllerProvider.notifier)
+                        //     .signInWithGoogle();
+                        // if (user != null) {
+                        //   ScaffoldMessenger.of(context).showSnackBar(
+                        //     SnackBar(
+                        //         content: Text('Welcome ${user.displayName}!')),
 
-                          );
-                        }
+                          // );
+                        // }
                       },
                       icon: Image.asset('assets/images/google.png', height: 24),
                      tooltip:  "Sign in with Google",

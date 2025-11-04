@@ -1,10 +1,7 @@
-// lib/features/auth/repository/auth_repository.dart
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import '../models/auth_user_model.dart';
 
 /// Provider for dependency injection
@@ -71,43 +68,13 @@ class AuthRepository {
   }
 
   // ---------------------------------------------------------------------------
-  // 🔹 GOOGLE SIGN-IN
+  // ⚠️ TEMPORARILY DISABLED: GOOGLE SIGN-IN (dummy method for build)
   // ---------------------------------------------------------------------------
-  Future<User?> signInWithGoogle() async {
-    try {
-      final googleUser = await GoogleSignIn().signIn();
-      if (googleUser == null) return null;
-
-      final googleAuth = await googleUser.authentication;
-      final credential = GoogleAuthProvider.credential(
-        idToken: googleAuth.idToken,
-        accessToken: googleAuth.accessToken,
-      );
-
-      final userCred = await _auth.signInWithCredential(credential);
-      final user = userCred.user!;
-      final doc = await _users.doc(user.uid).get();
-
-      if (!doc.exists) {
-        // Create Firestore user if first Google login
-        final newUser = AppUser(
-          uid: user.uid,
-          name: user.displayName ?? '',
-          email: user.email ?? '',
-          photoUrl: user.photoURL,
-        );
-        await _users.doc(user.uid).set(newUser.toMap());
-      }
-
-      Fluttertoast.showToast(msg: "✅ Google sign-in successful!");
-      return user;
-    } on FirebaseAuthException catch (e) {
-      Fluttertoast.showToast(msg: "⚠️ ${e.message}");
-      rethrow;
-    } catch (e) {
-      Fluttertoast.showToast(msg: "⚠️ Google sign-in failed");
-      rethrow;
-    }
+  Future<void> signInWithGoogle() async {
+    Fluttertoast.showToast(
+      msg: "⚠️ Google Sign-In is disabled in this build",
+    );
+    return;
   }
 
   // ---------------------------------------------------------------------------
@@ -183,7 +150,6 @@ class AuthRepository {
   Future<void> signOut() async {
     try {
       await _auth.signOut();
-      await GoogleSignIn().signOut();
       Fluttertoast.showToast(msg: "✅ Logged out successfully");
     } catch (e) {
       Fluttertoast.showToast(msg: "⚠️ Logout failed");

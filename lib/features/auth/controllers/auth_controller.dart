@@ -1,7 +1,5 @@
 // 📁 lib/features/auth/controllers/auth_controller.dart
 
-import 'dart:js_interop';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -54,9 +52,9 @@ class AuthController extends StateNotifier<AsyncValue<void>> {
   Future<User?> signInWithGoogle() async {
     state = const AsyncValue.loading();
     try {
-      final user = await _repo.signInWithGoogle();
+      // final user = await _repo.signInWithGoogle();
       state = const AsyncValue.data(null);
-      return user;
+      // return user;
     } catch (e, st) {
       state = AsyncValue.error(e, st);
       rethrow;
